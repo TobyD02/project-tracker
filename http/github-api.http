@@ -1,0 +1,6 @@
+GET https://api.github.com/search/code?q=def+repo:TobyD02/battle-cards
+Authorization: Bearer {{github_access_token}}
+
+###
+GET https://api.github.com/repos/TobyD02/battle-cards/commits
+Authorization: Bearer {{github_access_token}}

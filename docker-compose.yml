@@ -1,0 +1,6 @@
+services:
+  project-tracker:
+    build: .
+    env_file: .env
+    volumes:
+      - .:/app

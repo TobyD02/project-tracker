@@ -1,0 +1,4 @@
+.env
+.idea/
+.venv/
+/http/http-client.private.env.json
