@@ -31,7 +31,8 @@ def track_new_repository(user: str, repo: str):
 @app.task
 def check_repo_for_updates(user: str, repo: str, last_checked: datetime):
     print(f"Checking repo: {user}/{repo}", flush=True)
-    events = update_repo_events(user, repo, last_checked.timestamp())
+    last_checked_timestamp = last_checked.timestamp()
+    events = update_repo_events(user, repo, last_checked_timestamp)
 
     if len(events) > 0:
         # For now, just run the system again on the repository
