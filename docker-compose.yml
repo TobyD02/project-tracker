@@ -1,6 +1,15 @@
 services:
-  project-tracker:
-    build: .
+  api:
+    build: api
     env_file: .env
     volumes:
-      - .:/app
+      - ./api:/app
+
+  github-worker:
+    build: github-worker
+    env_file: .env
+    volumes:
+      - ./github-worker:/app
+
+  redis:
+    image: redis
