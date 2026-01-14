@@ -15,7 +15,9 @@ a small part of the project tracker. The other python container (the API) will b
 repositories. It will be able to track custom todos, notes, etc... Github todos can just be cached in redis, and
 replaced when a new event is found (since i am re-indexing the entire repo)
 
-- In writeup - should probably mention this issue and plan for future improvements.
+- In writeup - should probably mention this issue and plan for future improvements. - however new commits and todos
+  should be fairly infrequent so its not a crazy big issue. Just not very scalable. I think on a day where i am spending
+  more time on this project it may be worth looking into using the commits api endpoint instead.
 
 Might be an opportunity to check out nicegui (python gui framework) - depending on what frontend features I want.
 
