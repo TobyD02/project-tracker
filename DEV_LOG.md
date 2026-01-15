@@ -20,9 +20,35 @@ I've added postgres, so now when a repo is cloned it is added to the database. T
     - If the commit is different, then use API to compare the difference between commits and correct stored todos.
 
 **SO**
+
 - Need to index, store and check branches for each repo
 - Need to cross reference found commits with stored todos (and add new todos)
 - Need to modify system so that repo is only cloned for initial indexing - and compares commits for subsequent indexing.
+
+#### Day 3 - Evening
+
+Came up with a solution for updating repos - but it hasnt been tested. Essentially, each time the chosen repo is
+updated, it is recloned, then:
+
+- I get a list of all existing branches, and compare it with the ones i have stored. If one has been removed then i
+  remove mine.
+- Then for each remaining branch, i check if i am storing a branch under the same name.
+    - I iam, i check if the commit hash is the same.
+    - If the commit hash is the same, i ignore it and move on.
+    - If the commit hash is different, i delete all todos under that branch, and re-index them.
+
+This is by no means optimal, but should work. I've been testing with facebook/react. Initial indexing took 400 seconds (
+very long, but there are almost a thousand branches and a lot of files - so this seems reasonable). Then checking each
+branch subsequently (with no changes happening on any of them) took consistently less than 10 seconds.
+
+Practically (for my own projects) - this process will be essentially instant - as they will be nowhere near the size of
+the react repo. I really need to test that this works (perhaps with this repo or with some other testing repo):
+- Test changes across multiple branches.
+- It may be easier to test with a simple GUI setup. 
+
+Assuming all is working (or i can get it working), i can put a pin in this part of the project and move onto the frontend. There are some extra backend features i could add as well (such as notes, custom todos (that are not embedded in the code), charts?, etc...).
+- If i want to add charts, i might want to collect extra statistics/data when updating the repo (commits made? contributers? etc...)
+  - Avoid this until i have a basic working MVP with current setup.
 
 ## Day 2 - Jan 14
 

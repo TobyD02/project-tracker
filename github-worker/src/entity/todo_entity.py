@@ -12,3 +12,4 @@ class TodoEntity(BaseEntity):
     line: Mapped[int] = mapped_column(Integer)
     content: Mapped[str] = mapped_column(String(255))
     repo_id: Mapped[int] = mapped_column(ForeignKey("repositories.id"))
+    branch_id: Mapped[int] = mapped_column(ForeignKey("branches.id"))
