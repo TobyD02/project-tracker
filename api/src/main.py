@@ -119,10 +119,10 @@ def scan_repo_for_todos_with_age(repo_url: str):
 
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
-
-todos = scan_repo_for_todos_with_age(
-    "https://github.com/facebook/react.git"
-)
-
-for todo in todos:
-    print(todo)
+#
+# todos = scan_repo_for_todos_with_age(
+#     "https://github.com/facebook/react.git"
+# )
+#
+# for todo in todos:
+#     print(todo)

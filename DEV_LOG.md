@@ -1,5 +1,29 @@
 # TODO
 
+# Day 3 - Jan 15
+
+Had an epiphone last night - theres literally no need to clone the repo at full depth and look through git blame, etc...
+Just clone the repo and find TODO's - mark them when they are discovered not created. This is massively quicker.
+
+I've added postgres, so now when a repo is cloned it is added to the database. The plan is:
+
+1. Repo is added and initially indexed. (need to make note of the commit i am checking)
+    - Perform the same for every branch as well
+2. Intermittently check for new commits.
+3. When a new event is found - see if the patch overlaps any todos (will have to check all branches)
+    - if it does then see if they still exist (substring lookup) - keep/remove them
+    - then, check to see if any new todos were added.
+    - This commit hash then becomes the last checked commit for this branch
+4. On container startup (for github worker) - if a repo is already in the database then instead find the most recent
+   commit (for each branch - if each branch still exists)
+    - If the commit is the same then skip indexing.
+    - If the commit is different, then use API to compare the difference between commits and correct stored todos.
+
+**SO**
+- Need to index, store and check branches for each repo
+- Need to cross reference found commits with stored todos (and add new todos)
+- Need to modify system so that repo is only cloned for initial indexing - and compares commits for subsequent indexing.
+
 ## Day 2 - Jan 14
 
 Didn't really do much today - wasn't feeling it.
